@@ -4,90 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Philip Ndege — UI/UX Designer &amp; Developer</title>
-    <meta name="description" content="Philip Ndege — designer and developer at the intersection of aesthetics and logic. Building human-centered digital experiences.">
+    <meta name="description" content="Philip Ndege is a Nairobi-based UI/UX designer and developer working on Moodle courses, web apps, and editorial sites.">
     <meta property="og:title" content="About | Philip Ndege">
-    <meta property="og:description" content="Designer and developer at the intersection of aesthetics and logic. Building human-centered digital experiences.">
+    <meta property="og:description" content="Philip Ndege is a Nairobi-based UI/UX designer and developer working on Moodle courses, web apps, and editorial sites.">
     <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<div class="scroll-bar" id="scroll-bar"></div>
-
-<nav class="site-nav" id="site-nav">
-  <div class="nav-inner">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav shell" aria-label="Main navigation">
     <a href="index.html" class="nav-logo">Philip Ndege</a>
-    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button type="button" class="nav-burger" id="nav-burger" aria-controls="nav-list" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
     <ul class="nav-list" id="nav-list">
-      <li><a href="index.html" class="nav-a">Home</a></li>
-      <li><a href="projects.html" class="nav-a">Projects</a></li>
-      <li><a href="about.html" class="nav-a active">About</a></li>
-      <li><a href="index.html#testimonials" class="nav-a">Testimonials</a></li>
-      <li><a href="index.html#contact" class="nav-a">Contact</a></li>
+      <li><a href="projects.html">Work</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="index.html#contact" class="nav-contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></li>
     </ul>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<main class="page-main">
-  <div class="page-hero reveal">
-    <span class="section-label">About</span>
-    <h1>I believe great design is silent. It solves problems you never knew you had.</h1>
-    <p class="page-sub">My work is rooted in the conviction that design is not decoration; it is the thoughtful, intentional craft of making technology feel human.</p>
-  </div>
+<main id="main-content" class="page-main" tabindex="-1">
+  <header class="page-hero shell">
+    <h1>About me</h1>
+    <p class="page-sub">I’m Philip Ndege, a UI/UX designer and developer based in Nairobi, Kenya.</p>
+  </header>
 
-  <div class="page-content">
-    <div class="content-section reveal">
-      <h2>Who I Am</h2>
-      <p>I am a designer and developer who operates at the intersection of aesthetics and logic. My passion lies in translating complex user needs into clear, beautiful, and functional digital experiences. With a relentless curiosity and a disciplined eye for detail, I build not just interfaces, but understanding.</p>
-    </div>
-
-    <div class="content-sep"></div>
-
-    <div class="content-section reveal">
-      <h2>My Craft</h2>
-      <div class="skills-grid">
-        <div class="skill-card"><h3>UI/UX Design</h3><p>From user research and wireframing to comprehensive visual systems — I design with purpose, ensuring every element serves the user's goal.</p></div>
-        <div class="skill-card"><h3>Front-End Development</h3><p>With mastery of HTML, CSS, and JavaScript, I bring designs to life with clean, performant, and accessible code within modern workflows.</p></div>
-        <div class="skill-card"><h3>Design Systems</h3><p>I build and maintain scalable design systems that ensure brand consistency, streamline development, and elevate UX across all touchpoints.</p></div>
-        <div class="skill-card"><h3>Moodle &amp; E-Learning</h3><p>I specialise in transforming e-learning platforms like Moodle into engaging, intuitive, and effective educational environments.</p></div>
+  <div class="page-content shell">
+    <section class="content-section" aria-labelledby="about-practice">
+      <h2 id="about-practice">What I work on</h2>
+      <p>I’m drawn to projects where the interface has a clear job to do. At Kabarak University, that meant giving students a way to work through Moodle course notes online. For PAAR, it meant putting dose confirmation on the patient dashboard so it was easy to find.</p>
+      <p>I work from design through implementation. I use Figma to plan interfaces, build for the web with HTML, CSS, and JavaScript, and work in Moodle, H5P, or PHP when the project calls for it.</p>
+      <div class="hero-actions">
+        <a href="projects.html" class="btn btn--primary">See my work</a>
+        <a href="education.html" class="text-link">Education <span class="arrow" aria-hidden="true"></span></a>
       </div>
-    </div>
-
-    <div class="content-sep"></div>
-
-    <div class="content-section reveal">
-      <h2>My Process</h2>
-      <p>My approach is structured yet fluid; balancing a methodical process with creative exploration. It begins with deep empathy: understanding the user's world. From there, I define the core problem, design with clear intent, and build with precision. I thrive on the details, from the rhythm of typography to the smoothness of an animation, because excellence is the sum of a thousand small, deliberate choices.</p>
-    </div>
-
-    <div class="content-sep"></div>
-
-    <div class="content-section reveal">
-      <h2>My Vision</h2>
-      <p>My goal is to become a world-class UI/UX Engineer, grounded in lifelong learning and the disciplined application of craft. I aim to build solutions that are not only aesthetically pleasing but also intuitive, impactful, and solve real-world problems with clarity and purpose.</p>
-      <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="education.html" class="btn btn--outline">Education Story →</a>
-        <a href="index.html#contact" class="btn btn--primary">Work With Me →</a>
-      </div>
-    </div>
+    </section>
   </div>
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="footer-year"></span> · Made by Ndege</p>
-  <div class="footer-socials">
-    <a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-    <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-    <a href="tel:+254796124982" aria-label="Call Philip"><i class="fas fa-phone"></i></a>
+  <div class="shell footer-inner">
+    <p>© <span id="footer-year">2026</span> Philip Ndege</p>
+    <div class="footer-socials"><a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true"></span></a>
+      <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true"></span></a>
+      <a href="tel:+254796124982">Call <span class="arrow" aria-hidden="true"></span></a></div>
+    <a href="#main-content" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-<script src="js/nav.js"></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>

@@ -4,95 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Education | Philip Ndege — UI/UX Designer &amp; Developer</title>
-    <meta name="description" content="Philip Ndege’s academic journey — Kabarak University BSc Computer Science, and the continuous pursuit of design mastery.">
+    <meta name="description" content="Philip Ndege’s education at Kabarak University and The Nairobi School, including his final-year PAAR System project.">
     <meta property="og:title" content="Education | Philip Ndege">
-    <meta property="og:description" content="Academic journey and continuous learning that shapes human-centered design work.">
+    <meta property="og:description" content="Philip Ndege’s education at Kabarak University and The Nairobi School, including his final-year PAAR System project.">
     <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<div class="scroll-bar" id="scroll-bar"></div>
-
-<nav class="site-nav" id="site-nav">
-  <div class="nav-inner">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav shell" aria-label="Main navigation">
     <a href="index.html" class="nav-logo">Philip Ndege</a>
-    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button type="button" class="nav-burger" id="nav-burger" aria-controls="nav-list" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
     <ul class="nav-list" id="nav-list">
-      <li><a href="index.html" class="nav-a">Home</a></li>
-      <li><a href="projects.html" class="nav-a">Projects</a></li>
-      <li><a href="about.html" class="nav-a active">About</a></li>
-      <li><a href="index.html#testimonials" class="nav-a">Testimonials</a></li>
-      <li><a href="index.html#contact" class="nav-a">Contact</a></li>
+      <li><a href="projects.html">Work</a></li>
+      <li><a href="about.html" class="current-section">About</a></li>
+      <li><a href="index.html#contact" class="nav-contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></li>
     </ul>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<main class="page-main">
-  <div class="page-hero reveal">
-    <span class="section-label">Education</span>
-    <h1>Learning is not a timeline. It is a system of growth.</h1>
-    <p class="page-sub">A continuous process of curiosity, discipline, and the pursuit of mastery; transforming knowledge into human-centered solutions.</p>
-  </div>
+<main id="main-content" class="page-main" tabindex="-1">
+  <header class="page-hero shell">
+    <h1>Education</h1>
+  </header>
 
-  <div class="page-content">
-    <div class="content-section reveal">
-      <h2>Educational Milestones</h2>
+  <div class="page-content shell">
+    <section class="content-section" aria-label="Education history">
       <div class="timeline">
-        <div class="timeline-item">
-          <span class="tl-date">Sept 2023 – Present</span>
-          <h3>Kabarak University – BSc Computer Science</h3>
-          <p>Building the engineering foundation for my design-driven vision. The curriculum deepens my understanding of data structures, algorithms, and software architecture — providing the technical rigor needed to build the complex, scalable systems I design.</p>
-        </div>
-        <div class="timeline-item">
-          <span class="tl-date">Jan 2019 – Dec 2022</span>
-          <h3>The Nairobi School – KCSE</h3>
-          <p>Where I cultivated the discipline, analytical thinking, and problem-solving mindset that define my approach. Less about specific subjects and more about learning how to learn — a skill that has become my greatest asset.</p>
-        </div>
+        <article class="timeline-item">
+          <span class="tl-date">September 2023 – Present</span>
+          <h2>Kabarak University</h2>
+          <p>BSc Computer Science</p>
+          <p>For my final-year project, I designed, built, and tested a patient adherence and appointment reminder system.</p>
+          <a href="project-paar.html" class="text-link">Read the PAAR case study <span class="arrow" aria-hidden="true"></span></a>
+        </article>
+        <article class="timeline-item">
+          <span class="tl-date">January 2019 – December 2022</span>
+          <h2>The Nairobi School</h2>
+          <p>Kenya Certificate of Secondary Education (KCSE)</p>
+        </article>
       </div>
-    </div>
-
-    <div class="content-sep"></div>
-
-    <div class="content-section reveal">
-      <h2>Applied Learning &amp; Skill Evolution</h2>
-      <p>Theory is only valuable when applied. My journey has been a constant feedback loop between learning and doing. Early on, I focused on the fundamentals of visual design and front-end code. Today, that has evolved into a deeper practice of building end-to-end user experiences — from initial research to final deployment. Every project is an opportunity to refine my process and push my skills from proficiency toward mastery.</p>
-    </div>
-
-    <div class="content-sep"></div>
-
-    <div class="content-section reveal">
-      <h2>Current Focus</h2>
-      <p>I am currently deepening my expertise in advanced UI/UX systems and front-end architecture — designing scalable component libraries, implementing robust state management patterns, and optimising for web performance. The goal: experiences that are not just beautiful, but fast, accessible, and reliable.</p>
-    </div>
-
-    <div class="content-sep"></div>
-
-    <div class="content-section reveal">
-      <h2>Forward Direction</h2>
-      <p>My goal is to become a world-class UI/UX Engineer. This vision is grounded in a commitment to lifelong learning and the disciplined application of craft. I aim to build solutions that are not only aesthetically pleasing but also intuitive, impactful, and solve real-world problems with clarity and purpose.</p>
-      <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="about.html" class="btn btn--outline">← Back to About</a>
-        <a href="index.html#contact" class="btn btn--primary">Work With Me →</a>
-      </div>
-    </div>
+    </section>
   </div>
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="footer-year"></span> · Made by Ndege</p>
-  <div class="footer-socials">
-    <a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-    <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+  <div class="shell footer-inner">
+    <p>© <span id="footer-year">2026</span> Philip Ndege</p>
+    <div class="footer-socials"><a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true"></span></a>
+      <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true"></span></a>
+      <a href="tel:+254796124982">Call <span class="arrow" aria-hidden="true"></span></a></div>
+    <a href="#main-content" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-<script src="js/nav.js"></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAAR System — Case Study | Philip Ndege</title>
+    <meta name="description" content="How Philip Ndege designed and built a patient adherence and appointment reminder system for his final-year project.">
+    <meta property="og:title" content="PAAR System — Case Study | Philip Ndege">
+    <meta property="og:description" content="A solo full-stack project with a patient portal, staff dashboard, and automated reminders.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="Images/paar-patient-dashboard.png">
+  <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">Philip Ndege</a>
+    <button type="button" class="nav-burger" id="nav-burger" aria-controls="nav-list" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="projects.html" class="current-section">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#contact" class="nav-contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content" class="page-main" tabindex="-1">
+  <section class="cs-hero">
+    <div class="cs-hero-inner shell">
+      <div class="cs-hero-meta">
+        <a class="eyebrow back-work" href="projects.html">← All case studies</a>
+        <h1>PAAR System</h1>
+        <p class="cs-subtitle">A patient adherence and appointment reminder system for small healthcare facilities. I designed and built it from end to end for my final-year computer science project.</p>
+        <div class="cs-badges"><span class="cs-badge">Final-year project</span><span class="cs-badge">Solo design &amp; development</span></div>
+        <a class="cs-live-link" href="https://paarsys.gt.tc/paar/?i=1">Open project demo <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="cs-hero-img"><img src="Images/paar-patient-dashboard.png" alt="PAAR patient dashboard with today's medication schedule and a Confirm taken action beside an unconfirmed dose." width="1360" height="768" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <div class="cs-body shell">
+    <section class="cs-grid cs-section" aria-labelledby="paar-challenge">
+      <div>
+        <h2 id="paar-challenge">Keeping track between visits</h2>
+        <p>In small healthcare facilities that rely on manual or partly digital records, patients can lose track of medication schedules and appointments. Staff also have limited visibility into which doses patients have confirmed and which appointments they’ve missed. I built PAAR to bring scheduling, reminders, and follow-up into one system.</p>
+      </div>
+      <div class="cs-sidebar">
+        <h3>My contribution</h3>
+        <ul>
+          <li><strong>Scope</strong> · Requirements, UX and UI, full-stack development, deployment, and testing</li>
+          <li><strong>Stack</strong> · PHP, MySQL, Bootstrap, JavaScript, and Chart.js</li>
+          <li><strong>Context</strong> · BSc Computer Science final-year project at Kabarak University</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="paar-decisions">
+      <h2 id="paar-decisions">Three decisions that shaped the build</h2>
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <h3>Put the daily action up front</h3>
+          <p>I placed <strong>Confirm taken</strong> beside each scheduled dose. A patient can log it from the dashboard and see the dose marked as taken with a timestamp.</p>
+        </div>
+        <div class="challenge-card">
+          <h3>Give staff a separate workspace</h3>
+          <p>Patients see their own schedule and history. Staff use a separate dashboard to approve accounts, assign medication schedules, book appointments, and review adherence trends.</p>
+        </div>
+        <div class="challenge-card">
+          <h3>Send reminders on shared hosting</h3>
+          <p>I used an hourly external scheduler to run the PHP reminder job. It checks upcoming doses and appointments and sends reminders by email and in-app notification.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="paar-interfaces">
+      <h2 id="paar-interfaces">The two dashboards</h2>
+      <p>Screens from the documented prototype, using test data.</p>
+      <div class="course-comparison">
+        <article class="course-example">
+          <h3>Patient dashboard</h3>
+          <p>Today’s doses, the next appointment, and a summary of recent adherence in one view.</p>
+          <figure class="course-screenshot">
+            <img src="Images/paar-patient-dashboard.png" alt="Test patient dashboard showing dose status, today's schedule, and an upcoming appointments panel." width="1360" height="768" loading="lazy" decoding="async">
+            <figcaption><a href="Images/paar-patient-dashboard.png">View patient dashboard at full size</a></figcaption>
+          </figure>
+        </article>
+        <article class="course-example course-example--redesigned">
+          <h3>Staff analytics</h3>
+          <p>A 14-day view of adherence trends, with reporting on appointment attendance and missed doses.</p>
+          <figure class="course-screenshot">
+            <img src="Images/paar-admin-analytics.png" alt="Staff analytics dashboard displaying a 14-day adherence trend and an appointment attendance summary." width="1360" height="768" loading="lazy" decoding="async">
+            <figcaption><a href="Images/paar-admin-analytics.png">View staff analytics at full size</a></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="paar-testing">
+      <h2 id="paar-testing">What six participants found</h2>
+      <p>Six volunteers used test schedules as patients, then rated the experience on a five-point scale. These ratings describe usability in a simulated setting. Clinical impact would need to be measured in a real care setting.</p>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-num">4.83/5</div><div class="metric-lbl">Ease of dose confirmation</div></div>
+        <div class="metric-card"><div class="metric-num">4.67/5</div><div class="metric-lbl">Usefulness of email reminders</div></div>
+        <div class="metric-card"><div class="metric-num">4.50/5</div><div class="metric-lbl">Dashboard clarity</div></div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="paar-next">
+      <h2 id="paar-next">What I would improve next</h2>
+      <p>Two participants said the notification inbox took deliberate navigation to find. I’d surface unread reminders on the patient dashboard and label optional registration fields more clearly. I’d then test those changes with patients and clinic staff in a real care setting.</p>
+    </section>
+
+    <section class="next-cs" aria-labelledby="next-project">
+      <h2 class="next-cs-label" id="next-project">Next project</h2>
+      <a href="project-ouk.html" class="next-cs-card">
+        <div class="next-cs-img"><img src="Images/ouk-small.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="next-cs-body">
+          <h3>Open University of Kenya</h3>
+          <p>A Moodle redesign focused on helping students find courses and resources.</p>
+          <span>View case study <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <div class="case-return">
+        <a href="projects.html" class="btn btn--outline">← All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>© <span id="footer-year">2026</span> Philip Ndege</p>
+    <div class="footer-socials"><a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true"></span></a>
+      <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true"></span></a>
+      <a href="tel:+254796124982">Call <span class="arrow" aria-hidden="true"></span></a></div>
+    <a href="#main-content" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<script src="js/nav.js" defer></script>
+</body>
+</html>

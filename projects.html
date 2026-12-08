@@ -8,127 +8,94 @@
     <meta property="og:title" content="Projects | Philip Ndege">
     <meta property="og:description" content="Case studies in website design, Moodle development, and UI/UX design.">
     <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<div class="scroll-bar" id="scroll-bar"></div>
-
-<nav class="site-nav" id="site-nav">
-  <div class="nav-inner">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav shell" aria-label="Main navigation">
     <a href="index.html" class="nav-logo">Philip Ndege</a>
-    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button type="button" class="nav-burger" id="nav-burger" aria-controls="nav-list" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
     <ul class="nav-list" id="nav-list">
-      <li><a href="index.html" class="nav-a">Home</a></li>
-      <li><a href="projects.html" class="nav-a active">Projects</a></li>
-      <li><a href="about.html" class="nav-a">About</a></li>
-      <li><a href="index.html#testimonials" class="nav-a">Testimonials</a></li>
-      <li><a href="index.html#contact" class="nav-a">Contact</a></li>
+      <li><a href="projects.html" aria-current="page">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#contact" class="nav-contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></li>
     </ul>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<main class="page-main">
-  <div class="page-hero reveal">
-    <span class="section-label">Portfolio</span>
-    <h1>Crafting Digital Experiences</h1>
-    <p class="page-sub">From intuitive learning platforms to sleek user interfaces; each project is a story of problem-solving through design and technology.</p>
-  </div>
-
-  <div class="projects-page">
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All Projects</button>
-      <button class="filter-btn" data-filter="websites">Websites</button>
-      <button class="filter-btn" data-filter="moodle">Moodle Development</button>
-      <button class="filter-btn" data-filter="uiux">UI/UX Design</button>
+<main id="main-content" class="page-main" tabindex="-1">
+  <header class="page-hero shell">
+    <h1 class="display-title">Projects</h1>
+  </header>
+  <section class="shell project-list" aria-label="Project catalogue">
+    <div class="filter-bar" role="group" aria-label="Filter projects" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" data-filter="websites" aria-pressed="false">Websites &amp; apps</button>
+      <button type="button" data-filter="moodle" aria-pressed="false">Moodle</button>
     </div>
-
-    <div class="proj-cat reveal" data-category="websites">
-      <p class="proj-cat-label">Websites</p>
-      <h2>Website Projects</h2>
-      <p class="proj-cat-desc">Full-stack web development with a focus on user experience and modern design principles.</p>
-      <div class="proj-grid">
-        <div class="proj-card">
-          <div class="proj-card-img"><img src="Images/Screenshot 2026-01-18 at 17.10.26.png" alt="The Polytiq" loading="lazy"><span class="proj-card-type">Website Design</span></div>
-          <div class="proj-card-body">
-            <h3>The Polytiq</h3>
-            <p>A calm, intelligent space for complex ideas. Designed and built with a focus on clarity, structure, and reading comfort.</p>
-            <div class="proj-tag-row"><span class="proj-tag">UI/UX</span><span class="proj-tag">Front-end</span><span class="proj-tag">Content Design</span></div>
-            <a href="project-the-polytiq.html" class="proj-link">View Case Study →</a>
+    <p class="sr-only" id="project-count" role="status"></p>
+    <div class="work-grid">
+      <article class="work-card" data-categories="moodle">
+        <a class="work-link" href="project-kabarak.html" aria-labelledby="work-kabarak">
+          <div class="work-art work-art--kabarak"><img src="Images/kabarak-course-cover.png" alt="Kabarak University Moodle course homepage for Human-Centred Digital Product Design" width="1182" height="1036" loading="lazy" decoding="async"></div>
+          <div class="work-info">
+            <div><p class="work-kind">Moodle course design</p><h2 id="work-kabarak">Kabarak University ODeL</h2><p>A Moodle course redesign that turned PDF notes into interactive H5P modules and kept downloads available.</p></div>
+            <span class="case-arrow" aria-hidden="true"><span class="arrow"></span></span>
           </div>
-        </div>
-        <div class="proj-card">
-          <div class="proj-card-img"><img src="Images/Screenshot 2025-09-13 at 15.46.38.png" alt="TraceHub" loading="lazy"><span class="proj-card-type">Web Application</span></div>
-          <div class="proj-card-body">
-            <h3>TraceHub</h3>
-            <p>A lost-and-found platform that actually helps you find stuff. Real-time listings and smooth search functionality.</p>
-            <div class="proj-tag-row"><span class="proj-tag">Front-end</span></div>
-            <a href="project-tracehub.html" class="proj-link">View Case Study →</a>
+        </a>
+      </article>
+      <article class="work-card" data-categories="websites">
+        <a class="work-link" href="project-paar.html" aria-labelledby="work-paar">
+          <div class="work-art work-art--paar"><img src="Images/paar-patient-dashboard.png" alt="PAAR patient dashboard showing the daily medication schedule" width="1360" height="768" loading="lazy" decoding="async"></div>
+          <div class="work-info">
+            <div><p class="work-kind">Final-year project</p><h2 id="work-paar">PAAR System</h2><p>A patient portal and staff dashboard for medication schedules, appointments, and reminders.</p></div>
+            <span class="case-arrow" aria-hidden="true"><span class="arrow"></span></span>
           </div>
-        </div>
-      </div>
+        </a>
+      </article>
+      <article class="work-card" data-categories="moodle">
+        <a class="work-link" href="project-ouk.html" aria-labelledby="work-ouk">
+          <div class="work-art work-art--ouk"><img src="Images/ouk.webp" srcset="Images/ouk-small.webp 720w, Images/ouk.webp 1500w" sizes="(max-width: 720px) 88vw, 42vw" alt="Open University of Kenya Moodle dashboard with course cards" loading="lazy" decoding="async"></div>
+          <div class="work-info">
+            <div><p class="work-kind">Moodle development</p><h2 id="work-ouk">Open University of Kenya</h2><p>A Moodle redesign focused on helping students find courses and resources.</p></div>
+            <span class="case-arrow" aria-hidden="true"><span class="arrow"></span></span>
+          </div>
+        </a>
+      </article>
+      <article class="work-card" data-categories="websites">
+        <a class="work-link" href="project-tracehub.html" aria-labelledby="work-tracehub">
+          <div class="work-art work-art--tracehub"><img src="Images/tracehub.webp" srcset="Images/tracehub-small.webp 720w, Images/tracehub.webp 1500w" sizes="(max-width: 720px) 88vw, 42vw" alt="TraceHub homepage with lost and found reporting options" loading="lazy" decoding="async"></div>
+          <div class="work-info">
+            <div><p class="work-kind">Web application</p><h2 id="work-tracehub">TraceHub</h2><p>A web app for reporting lost and found items, searching listings, and verifying claims.</p></div>
+            <span class="case-arrow" aria-hidden="true"><span class="arrow"></span></span>
+          </div>
+        </a>
+      </article>
+      <article class="work-card" data-categories="websites">
+        <a class="work-link" href="project-the-polytiq.html" aria-labelledby="work-the-polytiq">
+          <div class="work-art work-art--the-polytiq"><img src="Images/polytiq.webp" srcset="Images/polytiq-small.webp 720w, Images/polytiq.webp 884w" sizes="(max-width: 720px) 88vw, 42vw" alt="The Polytiq homepage showing the publication introduction and mandate" loading="lazy" decoding="async"></div>
+          <div class="work-info">
+            <div><p class="work-kind">Editorial website</p><h2 id="work-the-polytiq">The Polytiq</h2><p>An editorial site designed around typography and long-form reading.</p></div>
+            <span class="case-arrow" aria-hidden="true"><span class="arrow"></span></span>
+          </div>
+        </a>
+      </article>
     </div>
-
-    <div class="proj-cat reveal" data-category="moodle">
-      <p class="proj-cat-label">Moodle Development</p>
-      <h2>E-Learning Platforms</h2>
-      <p class="proj-cat-desc">Transforming educational platforms into engaging, intuitive learning environments.</p>
-      <div class="proj-grid">
-        <div class="proj-card">
-          <div class="proj-card-img"><img src="Images/Screenshot 2025-09-13 at 15.34.13.png" alt="Open University Kenya" loading="lazy"><span class="proj-card-type">E-Learning Platform</span></div>
-          <div class="proj-card-body">
-            <h3>Open University of Kenya</h3>
-            <p>Turned a Moodle jungle into a digital campus where learners don't get lost after the login screen. Clean navigation and responsive layouts.</p>
-            <div class="proj-tag-row"><span class="proj-tag">Moodle</span><span class="proj-tag">UI/UX</span></div>
-            <a href="project-ouk.html" class="proj-link">View Case Study →</a>
-          </div>
-        </div>
-        <div class="proj-card">
-          <div class="proj-card-img"><img src="Images/Screenshot 2026-01-12 at 19.02.18.png" alt="Kabarak University ODeL" loading="lazy"><span class="proj-card-type">E-Learning Platform</span></div>
-          <div class="proj-card-body">
-            <h3>Kabarak University ODeL</h3>
-            <p>Customised the Kabarak University ODeL platform, enhancing the online learning experience with intuitive design and robust functionality.</p>
-            <div class="proj-tag-row"><span class="proj-tag">Moodle</span><span class="proj-tag">Custom Dev</span><span class="proj-tag">UI/UX</span></div>
-            <a href="project-kabarak.html" class="proj-link">View Case Study →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj-cat reveal" data-category="uiux">
-      <p class="proj-cat-label">UI/UX Design</p>
-      <h2>Design Projects</h2>
-      <p class="proj-cat-desc">Human-centered design solutions that bridge user needs and business goals.</p>
-      <div class="proj-grid">
-        <div class="proj-card">
-          <div class="proj-card-img"><div class="proj-placeholder"><i class="fas fa-mobile-alt"></i><span>Mobile App Design</span></div><span class="proj-card-type">Coming Soon</span></div>
-          <div class="proj-card-body">
-            <h3>UI/UX Case Study</h3>
-            <p>A detailed case study showcasing the complete design process from user research to final implementation.</p>
-            <div class="proj-tag-row"><span class="proj-tag">UI Design</span><span class="proj-tag">UX Research</span><span class="proj-tag">Prototyping</span></div>
-            <a href="ui-ux-projects.html" class="proj-link">View UI/UX Projects →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="footer-year"></span> · Made by Ndege</p>
-  <div class="footer-socials">
-    <a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-    <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-    <a href="tel:+254796124982" aria-label="Call Philip"><i class="fas fa-phone"></i></a>
+  <div class="shell footer-inner">
+    <p>© <span id="footer-year">2026</span> Philip Ndege</p>
+    <div class="footer-socials"><a href="https://www.linkedin.com/in/philip-ndege-721208354" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true"></span></a>
+      <a href="https://github.com/Ndege-stack" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true"></span></a>
+      <a href="tel:+254796124982">Call <span class="arrow" aria-hidden="true"></span></a></div>
+    <a href="#main-content" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-<script src="js/nav.js"></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>

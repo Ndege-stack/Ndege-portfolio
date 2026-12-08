@@ -1,145 +1,88 @@
-/* ============================================================
-   js/nav.js — Shared nav/footer behaviour for inner pages
-   (No Three.js / GSAP dependency)
-   ============================================================ */
-(function () {
-  'use strict';
+const footerYear = document.querySelector('#footer-year');
+if (footerYear) footerYear.textContent = new Date().getFullYear();
 
-  const EASE = 'cubic-bezier(0.22,1,0.36,1)';
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menuButton = document.querySelector('#nav-burger');
+const navList = document.querySelector('#nav-list');
 
-  /* ── Footer year ─────────────────────────────────────────── */
-  const fy = document.getElementById('footer-year');
-  if (fy) fy.textContent = new Date().getFullYear();
+if (menuButton && navList) {
+  const mobile = matchMedia('(max-width: 720px)');
+  const nav = menuButton.closest('nav');
 
-  /* ── Scroll progress bar ─────────────────────────────────── */
-  const bar = document.getElementById('scroll-bar');
-  if (bar) {
-    window.addEventListener('scroll', () => {
-      const max = document.body.scrollHeight - window.innerHeight;
-      if (max > 0) bar.style.width = (Math.min(window.scrollY / max, 1) * 100) + '%';
-    }, { passive: true });
+  function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
+    navList.toggleAttribute('data-open', open);
   }
 
-  /* ── Nav — always solid on inner pages ───────────────────── */
-  const nav = document.getElementById('site-nav');
-  if (nav) nav.classList.add('scrolled');
+  function syncMenu() {
+    const focusWasInMenu = navList.contains(document.activeElement);
+    const focusWasOnButton = document.activeElement === menuButton;
+    menuButton.hidden = !mobile.matches;
+    setMenu(false);
 
-  /* ── Mobile hamburger ────────────────────────────────────── */
-  const burger  = document.getElementById('nav-burger');
-  const navList = document.getElementById('nav-list');
-  if (burger && navList) {
-    burger.addEventListener('click', () => {
-      const open = navList.classList.toggle('open');
-      burger.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', String(open));
-    });
-    navList.querySelectorAll('.nav-a').forEach(a => {
-      a.addEventListener('click', () => {
-        navList.classList.remove('open');
-        burger.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      });
-    });
+    if (mobile.matches && focusWasInMenu) menuButton.focus();
+    if (!mobile.matches && focusWasOnButton) navList.querySelector('a').focus();
   }
 
-  /* ── Metric counter animation ────────────────────────────── */
-  function runCounter(el) {
-    const raw = el.dataset.target || el.textContent.trim();
-    if (!el.dataset.target) el.dataset.target = raw;
-    const match = raw.match(/^(\d+(?:\.\d+)?)(.*)/);
-    if (!match) return;
-    const end    = parseFloat(match[1]);
-    const suffix = match[2];
-    const isFloat = match[1].includes('.');
-    const dur = 1300;
-    const t0  = performance.now();
-    (function tick(now) {
-      const p     = Math.min((now - t0) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (isFloat ? (end * eased).toFixed(1) : Math.round(end * eased)) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    })(performance.now());
-  }
+  navList.setAttribute('data-enhanced', '');
+  syncMenu();
+  mobile.addEventListener('change', syncMenu);
 
-  /* ── Stagger helper — hide grid children before reveal ───── */
-  const STAGGER_Q = [
-    '.metrics-grid > *',
-    '.challenge-grid > *',
-    '.feature-grid > *',
-    '.skills-grid > *',
-    '.proj-grid > *',
-    '.ux-grid > *',
-    '.ux-process-grid > *',
-  ].join(', ');
+  menuButton.addEventListener('click', () => {
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
 
-  const GRID_PARENTS = [
-    '.metrics-grid',
-    '.challenge-grid',
-    '.feature-grid',
-    '.skills-grid',
-    '.proj-grid',
-    '.ux-grid',
-    '.ux-process-grid',
-  ].join(', ');
+  nav.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
+    setMenu(false);
+    menuButton.focus();
+  });
 
-  if (!reduced) {
-    document.querySelectorAll(STAGGER_Q).forEach(child => {
-      child.style.opacity   = '0';
-      child.style.transform = 'translateY(16px)';
-      child.style.transition = `opacity 0.55s ${EASE}, transform 0.55s ${EASE}`;
-    });
-  }
+  document.addEventListener('click', event => {
+    if (!navList.hasAttribute('data-open') || nav.contains(event.target)) return;
+    const focusWasInMenu = navList.contains(document.activeElement);
+    setMenu(false);
+    if (focusWasInMenu) menuButton.focus();
+  });
 
-  /* ── Scroll reveal + stagger + counters ──────────────────── */
-  const reveals = document.querySelectorAll('.reveal');
-  if (reveals.length) {
-    if (reduced) {
-      reveals.forEach(el => el.classList.add('visible'));
-      document.querySelectorAll('.metric-num').forEach(runCounter);
-    } else {
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          const el = e.target;
-          el.classList.add('visible');
-          obs.unobserve(el);
+  document.addEventListener('focusin', event => {
+    if (navList.hasAttribute('data-open') && !nav.contains(event.target)) setMenu(false);
+  });
 
-          /* Stagger grid children inside this reveal */
-          el.querySelectorAll(GRID_PARENTS).forEach(grid => {
-            [...grid.children].forEach((child, i) => {
-              setTimeout(() => {
-                child.style.opacity   = '';
-                child.style.transform = '';
-                /* Clear inline transition once done so CSS hover works cleanly */
-                setTimeout(() => { child.style.transition = ''; }, 650);
-              }, 60 + i * 90);
-            });
-          });
+  navList.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !mobile.matches) return;
+    setMenu(false);
 
-          /* Counter animation for metric numbers */
-          el.querySelectorAll('.metric-num').forEach((num, i) => {
-            setTimeout(() => runCounter(num), 160 + i * 90);
-          });
-        });
-      }, { threshold: 0.1 });
-      reveals.forEach(el => obs.observe(el));
+    const hash = link.getAttribute('href');
+    if (hash.startsWith('#')) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
     }
-  }
+  });
+}
 
-  /* ── Category filter (projects.html) ─────────────────────── */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  if (filterBtns.length) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cat = btn.dataset.filter;
-        document.querySelectorAll('.proj-cat').forEach(sec => {
-          sec.style.display = (cat === 'all' || sec.dataset.category === cat) ? '' : 'none';
-        });
-      });
+const filterBar = document.querySelector('.filter-bar');
+if (filterBar) {
+  const filters = [...filterBar.querySelectorAll('button[data-filter]')];
+  const cards = [...document.querySelectorAll('[data-categories]')];
+  const count = document.querySelector('#project-count');
+
+  filterBar.hidden = false;
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      for (const other of filters) other.setAttribute('aria-pressed', String(other === button));
+
+      let visible = 0;
+      for (const card of cards) {
+        const matches = filter === 'all' || card.dataset.categories.split(' ').includes(filter);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
     });
   }
-
-})();
+}
